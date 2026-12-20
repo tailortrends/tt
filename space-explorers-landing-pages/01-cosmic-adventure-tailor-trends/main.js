@@ -49,8 +49,6 @@
     inside2Image: "public/images/space-explorers/inside_alien_worlds.jpg",
 
     lifestylePrimaryImage: "public/images/space-explorers/03_lifestyle_desk_crayons.jpg",
-    lifestyleSecondaryImage:
-      "public/images/space-explorers/07_aplus_made_for_explorers_80plus_970x600.jpg",
 
     benefitsHeading: "Made for Little Space Explorers",
     benefit0Title: "80+ Coloring & Activity Pages",
@@ -91,7 +89,6 @@
 
   let state = loadState();
   let currentLightboxIndex = 0;
-  let currentLifestyleView = "primary";
   let currentSampleIndex = 0;
 
   function buildAmazonUrl(rawUrl) {
@@ -170,9 +167,6 @@
       }
     });
 
-    // Lifestyle image
-    updateLifestyleImage();
-
     // Sample preview image
     updateSamplePreview();
 
@@ -191,23 +185,6 @@
     });
 
     if (amazonHref) setBuyNotes(false);
-  }
-
-  function updateLifestyleImage() {
-    const img = document.getElementById("lifestyle-preview-img");
-    if (!img) return;
-    if (currentLifestyleView === "secondary") {
-      img.src = state.lifestyleSecondaryImage;
-      img.alt = "Space Explorers 80+ coloring and activity book highlights";
-    } else {
-      img.src = state.lifestylePrimaryImage;
-      img.alt = "Space Explorers coloring book on a desk surrounded by crayons and colored pencils";
-    }
-    document.querySelectorAll("[data-lifestyle-view]").forEach((btn) => {
-      const active = btn.dataset.lifestyleView === currentLifestyleView;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
   }
 
   function getSampleItems() {
@@ -254,14 +231,6 @@
       }
       event.preventDefault();
       setBuyNotes(true);
-    });
-  });
-
-  // Lifestyle switcher
-  document.querySelectorAll("[data-lifestyle-view]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentLifestyleView = btn.dataset.lifestyleView;
-      updateLifestyleImage();
     });
   });
 

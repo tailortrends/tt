@@ -574,12 +574,6 @@ button, input, textarea { font: inherit; }
   height: 100%;
   object-fit: cover;
 }
-.lifestyle-switcher {
-  display: flex;
-  justify-content: center;
-  gap: 0.6rem;
-  margin-top: 0.95rem;
-}
 .switch-pill {
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.06);
