@@ -1,0 +1,5 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": null,
+  "outputDirectory": "space-explorers-landing-pages/01-cosmic-adventure-tailor-trends"
+}
