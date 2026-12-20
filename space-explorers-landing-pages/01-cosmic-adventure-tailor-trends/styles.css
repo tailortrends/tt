@@ -295,14 +295,28 @@ button, input, textarea { font: inherit; }
   position: relative;
   display: grid;
   place-items: center;
-  min-height: 390px;
-  padding: 1.25rem;
+  min-height: 410px;
+  padding: 1.5rem 2.75rem;
+}
+.hero-glow {
+  position: absolute;
+  width: min(100%, 460px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 38% 36%, rgba(154, 107, 255, 0.42), transparent 55%),
+    radial-gradient(circle at 68% 62%, rgba(74, 216, 244, 0.28), transparent 55%),
+    radial-gradient(circle at 52% 48%, rgba(255, 219, 87, 0.16), transparent 62%);
+  filter: blur(26px);
+  pointer-events: none;
+  z-index: 0;
 }
 .orbit-ring {
   position: absolute;
   border-radius: 50%;
   border: 1px solid rgba(114, 218, 255, 0.28);
   pointer-events: none;
+  z-index: 1;
 }
 .ring-1 {
   width: min(100%, 420px);
@@ -322,6 +336,7 @@ button, input, textarea { font: inherit; }
   font-size: 1.4rem;
   pointer-events: none;
   text-shadow: 0 0 14px rgba(255, 219, 87, 0.7);
+  z-index: 1;
 }
 .sp-1 { top: 8%; left: 6%; }
 .sp-2 { bottom: 10%; right: 5%; color: var(--cyan); font-size: 1.65rem; }
@@ -331,9 +346,67 @@ button, input, textarea { font: inherit; }
 .book-showcase {
   position: relative;
   z-index: 2;
-  width: min(100%, 325px);
+  width: min(100%, 300px);
+}
+.hero-flank {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--flank-accent, var(--cyan));
+  background: #141642;
+  box-shadow:
+    0 16px 32px rgba(4, 2, 22, 0.65),
+    0 0 26px var(--flank-glow, rgba(92, 225, 246, 0.45));
+  z-index: 3;
+  animation: cosmicFloat 5.5s ease-in-out infinite;
+}
+.hero-flank img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 6%;
+  transform: scale(1.16);
+  transform-origin: 50% 18%;
+}
+.flank-zippy {
+  left: -56px;
+  bottom: 16%;
+  --flank-accent: #9a6bff;
+  --flank-glow: rgba(154, 107, 255, 0.52);
+  --float-rot: -6deg;
+  transform: rotate(var(--float-rot));
+  animation-delay: 0s;
+}
+.flank-nova {
+  right: -52px;
+  top: 12%;
+  --flank-accent: #4ad8f4;
+  --flank-glow: rgba(74, 216, 244, 0.5);
+  --float-rot: 6deg;
+  transform: rotate(var(--float-rot));
+  animation-delay: -1.8s;
+}
+.flank-beep {
+  right: -46px;
+  bottom: 10%;
+  --flank-accent: #ffcf4d;
+  --flank-glow: rgba(255, 207, 77, 0.5);
+  --float-rot: -5deg;
+  transform: rotate(var(--float-rot));
+  animation-delay: -3.4s;
+}
+@keyframes cosmicFloat {
+  0%, 100% { transform: translateY(0) rotate(var(--float-rot, 0deg)); }
+  50% { transform: translateY(-8px) rotate(var(--float-rot, 0deg)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-flank { animation: none; }
 }
 .book-3d {
+  position: relative;
+  z-index: 2;
   border-radius: 6px 14px 14px 6px;
   background: #fff;
   transform: rotate(3.5deg);
@@ -929,6 +1002,10 @@ button, input, textarea { font: inherit; }
   .hero-checks { margin-left: auto; margin-right: auto; text-align: left; max-width: 520px; }
   .hero-actions { justify-content: center; }
   .hero-visual { min-height: 330px; }
+  .hero-flank { width: 78px; height: 78px; }
+  .flank-zippy { left: -38px; }
+  .flank-nova { right: -34px; }
+  .flank-beep { right: -34px; }
   .crew-grid { grid-template-columns: 1fr; }
   .benefits-copy h2,
   .eyebrow-left { text-align: center; }
@@ -943,4 +1020,9 @@ button, input, textarea { font: inherit; }
   .cta-banner { text-align: center; justify-content: center; }
   .banner-actions { justify-content: center; }
   .book-showcase { width: min(100%, 260px); }
+}
+
+@media (max-width: 540px) {
+  .hero-visual { padding: 1.25rem; }
+  .hero-flank { display: none; }
 }
