@@ -39,7 +39,7 @@ body.theme-cosmic {
     radial-gradient(ellipse 60% 45% at 50% 82%, rgba(56, 40, 128, 0.28), transparent 75%),
     var(--bg-deep);
   line-height: 1.55;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
@@ -205,7 +205,7 @@ button, input, textarea { font: inherit; }
 .hero {
   position: relative;
   padding: clamp(2.5rem, 6vw, 4.75rem) 0 clamp(2.25rem, 5vw, 3.75rem);
-  overflow: hidden;
+  overflow: visible;
 }
 .hero-grid {
   display: grid;
@@ -296,7 +296,8 @@ button, input, textarea { font: inherit; }
   display: grid;
   place-items: center;
   min-height: 410px;
-  padding: 1.5rem 2.75rem;
+  padding: 1.5rem 4.25rem;
+  overflow: visible;
 }
 .hero-glow {
   position: absolute;
@@ -346,63 +347,42 @@ button, input, textarea { font: inherit; }
 .book-showcase {
   position: relative;
   z-index: 2;
-  width: min(100%, 300px);
+  width: min(100%, 275px);
+  overflow: visible;
 }
-.hero-flank {
+.hero-cutout {
   position: absolute;
-  width: 96px;
-  height: 96px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid var(--flank-accent, var(--cyan));
-  background: #141642;
-  box-shadow:
-    0 16px 32px rgba(4, 2, 22, 0.65),
-    0 0 26px var(--flank-glow, rgba(92, 225, 246, 0.45));
   z-index: 3;
+  pointer-events: none;
+  width: 132px;
+  height: auto;
+  filter:
+    drop-shadow(0 16px 22px rgba(4, 2, 24, 0.72))
+    drop-shadow(0 0 18px var(--cutout-glow, rgba(92, 225, 246, 0.35)));
   animation: cosmicFloat 5.5s ease-in-out infinite;
 }
-.hero-flank img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 6%;
-  transform: scale(1.16);
-  transform-origin: 50% 18%;
-}
-.flank-zippy {
-  left: -56px;
-  bottom: 16%;
-  --flank-accent: #9a6bff;
-  --flank-glow: rgba(154, 107, 255, 0.52);
-  --float-rot: -6deg;
+.cutout-zippy {
+  right: calc(100% - 14px);
+  bottom: 6px;
+  --cutout-glow: rgba(120, 232, 136, 0.35);
+  --float-rot: -5deg;
   transform: rotate(var(--float-rot));
   animation-delay: 0s;
 }
-.flank-nova {
-  right: -52px;
-  top: 12%;
-  --flank-accent: #4ad8f4;
-  --flank-glow: rgba(74, 216, 244, 0.5);
-  --float-rot: 6deg;
+.cutout-beep {
+  left: calc(100% - 14px);
+  bottom: 10px;
+  --cutout-glow: rgba(92, 225, 246, 0.38);
+  --float-rot: 5deg;
   transform: rotate(var(--float-rot));
-  animation-delay: -1.8s;
-}
-.flank-beep {
-  right: -46px;
-  bottom: 10%;
-  --flank-accent: #ffcf4d;
-  --flank-glow: rgba(255, 207, 77, 0.5);
-  --float-rot: -5deg;
-  transform: rotate(var(--float-rot));
-  animation-delay: -3.4s;
+  animation-delay: -2.4s;
 }
 @keyframes cosmicFloat {
   0%, 100% { transform: translateY(0) rotate(var(--float-rot, 0deg)); }
   50% { transform: translateY(-8px) rotate(var(--float-rot, 0deg)); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .hero-flank { animation: none; }
+  .hero-cutout { animation: none; }
 }
 .book-3d {
   position: relative;
@@ -992,6 +972,11 @@ button, input, textarea { font: inherit; }
 .file-btn { display: inline-flex; align-items: center; }
 
 /* RESPONSIVE */
+@media (max-width: 1120px) {
+  .hero-visual { padding: 1.5rem 3.5rem; }
+  .hero-cutout { width: 108px; }
+}
+
 @media (max-width: 960px) {
   .hero-grid,
   .benefits-layout {
@@ -1002,10 +987,6 @@ button, input, textarea { font: inherit; }
   .hero-checks { margin-left: auto; margin-right: auto; text-align: left; max-width: 520px; }
   .hero-actions { justify-content: center; }
   .hero-visual { min-height: 330px; }
-  .hero-flank { width: 78px; height: 78px; }
-  .flank-zippy { left: -38px; }
-  .flank-nova { right: -34px; }
-  .flank-beep { right: -34px; }
   .crew-grid { grid-template-columns: 1fr; }
   .benefits-copy h2,
   .eyebrow-left { text-align: center; }
@@ -1022,7 +1003,7 @@ button, input, textarea { font: inherit; }
   .book-showcase { width: min(100%, 260px); }
 }
 
-@media (max-width: 540px) {
+@media (max-width: 560px) {
   .hero-visual { padding: 1.25rem; }
-  .hero-flank { display: none; }
+  .hero-cutout { display: none; }
 }
