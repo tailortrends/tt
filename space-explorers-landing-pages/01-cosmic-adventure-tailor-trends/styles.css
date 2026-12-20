@@ -1,0 +1,110 @@
+/* Space Explorers: exported from the approved landing page concept. */
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:Arial,Helvetica,sans-serif; }
+body.theme-cosmic { background:#100e30; }
+body.theme-story { background:#fff3df; }
+button:focus-visible { outline:3px solid #6bc5ff; outline-offset:3px; }
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+#landing-page {width:100%;max-width:1024px;margin:0 auto;container-type:inline-size}
+#landing-page *{box-sizing:border-box}
+#landing-page [hidden]{display:none!important}
+#landing-page .sx-site{font-family:Arial,Helvetica,sans-serif;line-height:1.5;overflow:hidden;border-radius:12px;--button:#ffcf4d;--button-text:#18152d;color:#191a30}
+#landing-page h1,#landing-page h2,#landing-page h3,#landing-page p{margin:0}
+#landing-page img{display:block;max-width:100%;object-fit:contain}
+#landing-page button{font:inherit;cursor:pointer;border:0}
+#landing-page .sx-nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 5%;font-size:12px}
+#landing-page .sx-brand{display:flex;align-items:center;gap:5px;font-size:15px;font-weight:800;letter-spacing:-.3px}
+#landing-page .sx-brand span:last-child{font-weight:500;opacity:.85}
+#landing-page .sx-star{font-size:20px;color:var(--button)}
+#landing-page nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#landing-page nav button{background:transparent;color:inherit;font-size:12px;font-weight:700;padding:6px 0}
+#landing-page nav .sx-small-buy{border:1px solid currentColor;padding:7px 12px;border-radius:999px}
+#landing-page .sx-overline{font-weight:800;font-size:11px;letter-spacing:1.8px;display:block}
+#landing-page h1{font-size:clamp(31px,6.3cqw,66px);line-height:.99;letter-spacing:-.045em;font-weight:850}
+#landing-page h2{font-size:clamp(23px,4cqw,39px);line-height:1.13;letter-spacing:-.035em;font-weight:800}
+#landing-page h1 em{font-style:normal}
+#landing-page .sx-cta{border-radius:10px;padding:13px 20px;background:var(--button);color:var(--button-text);font-size:14px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+#landing-page .sx-cta:hover{filter:brightness(1.06)}
+#landing-page .sx-secondary{background:transparent;color:inherit;padding:12px 0;font-size:13px;font-weight:700}
+#landing-page .sx-actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#landing-page .sx-note{font-size:12px;display:block}
+#landing-page .sx-note:empty{display:none}
+#landing-page .sx-book{position:relative;z-index:1;box-shadow:8px 7px 0 #cbc8cb,9px 8px 0 #9993a2,19px 22px 33px #0b072d55;border-radius:3px 6px 6px 3px;background:#fff}
+#landing-page .sx-book img{width:100%;border-radius:3px 4px 4px 3px}
+#landing-page .sx-section{padding:30px 5%}
+#landing-page .sx-sectionhead{margin-bottom:20px;text-align:center}
+#landing-page .sx-sectionhead p{font-size:14px;margin:7px 0 0;opacity:.78}
+#landing-page .sx-page-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#landing-page .sx-page{overflow:hidden;min-width:0}
+#landing-page .sx-page img{height:auto;aspect-ratio:8.5/11;width:100%;background:#fff}
+#landing-page .sx-page strong{font-size:16px;line-height:1.2}
+#landing-page .sx-foot{padding:20px 5%;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#landing-page .sx-foot strong{font-size:18px;letter-spacing:-.025em;display:block}
+#landing-page .sx-foot small{font-size:12px;display:block;opacity:.8}
+#landing-page .sx-cosmic{background:#14133d;color:#fff;--button:#ffe052;--button-text:#14143b}
+#landing-page .sx-cosmic .sx-nav{background:#100e30;color:#fff;border-bottom:1px solid #ffffff20}
+#landing-page .sx-cosmic .sx-brand span:last-child{color:#cec6f6}
+#landing-page .sx-hero{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:24px;padding:34px 6%;background:radial-gradient(ellipse at 90% 95%,#433eab 0%,transparent 50%),radial-gradient(ellipse at 50% 30%,#412167 0%,transparent 60%),#16183e;position:relative;min-height:370px;isolation:isolate}
+#landing-page .sx-hero:before{content:'';position:absolute;inset:0;z-index:-1;background-image:radial-gradient(circle,#f7de94 0 1px,transparent 1.5px),radial-gradient(circle,#857ed8 0 1px,transparent 1.6px);background-position:8px 20px,31px 4px;background-size:91px 97px,53px 63px;opacity:.42}
+#landing-page .sx-a-copy{position:relative;z-index:3}
+#landing-page .sx-a-copy .sx-overline{color:#77e2f0;margin-bottom:14px}
+#landing-page .sx-cosmic h1 em{color:#ffdb58}
+#landing-page .sx-a-copy p{font-size:15px;line-height:1.65;max-width:440px;margin:17px 0 22px;color:#e5e1fb}
+#landing-page .sx-a-art{position:relative;display:grid;place-items:center;padding:22px 8%;min-height:310px}
+#landing-page .sx-a-art .sx-book{width:min(100%,218px);transform:rotate(6deg)}
+#landing-page .sx-orbit{position:absolute;width:110%;aspect-ratio:1;border:1px solid #8bd4ff42;border-radius:50%;transform:rotate(-32deg) scaleY(.54);box-shadow:0 0 28px #83d4ff25}
+#landing-page .sx-spark{position:absolute;color:#ffdf64;font-size:24px}.sx-spark.sp1{top:6%;left:4%}.sx-spark.sp2{bottom:9%;right:1%}.sx-spark.sp3{top:13%;right:0%;font-size:15px}
+#landing-page .sx-benefits{display:flex;justify-content:center;gap:18px 36px;flex-wrap:wrap;padding:14px 5%;background:#25204c;color:#e7e2ff;font-weight:700;font-size:12px}
+#landing-page .sx-benefits span{display:flex;align-items:center;gap:6px}
+#landing-page .sx-benefits svg{color:#f9d84e;width:17px;height:17px}
+#landing-page .sx-a-inside{background:linear-gradient(140deg,#121334,#2d2059)}
+#landing-page .sx-a-inside .sx-overline{color:#83e3ef;margin-bottom:7px}
+#landing-page .sx-a-inside h2{color:#ffde59}
+#landing-page .sx-a-inside .sx-page{border-radius:14px;border:3px solid var(--tile);background:#fff;color:#18183b;padding:6px;box-shadow:0 8px 15px #08061f55}
+#landing-page .sx-a-inside .sx-page img{border-radius:6px}
+#landing-page .sx-a-inside .sx-page strong{display:block;background:var(--tile);border-radius:8px;padding:9px 3px;text-align:center}
+#landing-page .sx-cosmic .sx-foot{background:#100e30}
+#landing-page .sx-story{background:#fff3df;--button:#ff8b3d;--button-text:#28213d;color:#2d234c}
+#landing-page .sx-story .sx-nav{border-bottom:1px solid #d8c9e4;background:#fff9ed}
+#landing-page .sx-story-hero{padding:27px 5% 25px;text-align:center;background:radial-gradient(ellipse at 50% 80%,#d8b9ff 0%,transparent 48%),linear-gradient(180deg,#fff7e9,#e6dcff)}
+#landing-page .sx-story-hero .sx-overline{color:#6e4baf;margin-bottom:10px}
+#landing-page .sx-story-hero h1{font-family:Georgia,serif;font-weight:700;font-size:clamp(30px,5.8cqw,56px);letter-spacing:-.05em;line-height:1.04}
+#landing-page .sx-story-hero h1 em{color:#7750af;font-style:italic}
+#landing-page .sx-story-hero p{font-size:14px;margin:12px 0}
+#landing-page .sx-story-scenes{display:flex;align-items:center;justify-content:center;gap:0;max-width:520px;margin:22px auto 19px}
+#landing-page .sx-story-scenes .sx-book{width:34%;margin:0 -2%;transform:rotate(-2deg)}
+#landing-page .sx-story-sheet{width:31%;padding:5px;background:white;box-shadow:0 7px 16px #3f2f6b32;border-radius:4px;transform:rotate(-12deg)}
+#landing-page .sx-story-sheet:last-child{transform:rotate(12deg)}
+#landing-page .sx-story-hero .sx-cta{border-radius:999px}
+#landing-page .sx-story-inside{background:#fffaf0}
+#landing-page .sx-story-inside h2{font-family:Georgia,serif}
+#landing-page .sx-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;text-align:center}
+#landing-page .sx-chapters>div{position:relative;min-width:0}
+#landing-page .sx-chapters img{width:100%;aspect-ratio:8.5/10;background:#fff;border-radius:70px 70px 8px 8px;padding:10px;border:1px solid #e5dacf;object-fit:contain}
+#landing-page .sx-chapter-icon{display:grid;place-items:center;margin:0 auto -17px;position:relative;z-index:2;border-radius:50%;width:32px;height:32px;background:#ffe08f;color:#544174;box-shadow:0 2px 5px #3f21552a}
+#landing-page .sx-chapters>div:nth-child(2) .sx-chapter-icon{background:#bceadc}
+#landing-page .sx-chapters>div:nth-child(3) .sx-chapter-icon{background:#decaff}
+#landing-page .sx-chapters strong{font-size:17px;display:block;margin:10px 0 3px}
+#landing-page .sx-chapters small{display:block;font-size:12px;line-height:1.4;color:#62556d}
+#landing-page .sx-story .sx-foot{background:#33244f;color:white}
+@container (max-width:580px){
+ 
+ #landing-page .sx-nav{padding:10px 5%}
+ #landing-page .sx-brand{font-size:12px;gap:4px}
+ #landing-page .sx-nav nav{gap:8px}
+ #landing-page nav button{font-size:11px}
+ #landing-page .sx-hero{grid-template-columns:1fr;gap:8px;padding:26px 7%;text-align:center}
+ #landing-page .sx-a-copy p{margin:12px auto 15px}
+ #landing-page .sx-actions{justify-content:center;gap:9px}
+ #landing-page .sx-a-art{min-height:0;padding:10px}
+ #landing-page .sx-a-art .sx-book{width:160px}
+ #landing-page .sx-benefits{gap:10px;font-size:11px}
+ #landing-page .sx-page-grid,#landing-page .sx-chapters{gap:7px}
+ #landing-page .sx-page strong,#landing-page .sx-chapters strong{font-size:12px}
+ #landing-page .sx-a-inside .sx-page{padding:3px;border-width:2px}
+ #landing-page .sx-a-inside .sx-page strong{padding:6px 2px}
+ #landing-page .sx-section{padding:24px 5%}
+ #landing-page .sx-story-scenes{max-width:350px}
+ #landing-page .sx-chapters img{border-radius:40px 40px 8px 8px;padding:4px}
+ #landing-page .sx-foot strong{font-size:15px}
+}
