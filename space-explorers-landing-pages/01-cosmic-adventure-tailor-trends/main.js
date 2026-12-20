@@ -56,7 +56,7 @@
       "80+ coloring book pages with a few fun mazes and puzzles tailored for ages 4+.",
     benefit1Title: "Single-Sided Printing",
     benefit1Body:
-      "Every illustration is printed single-sided to help prevent bleed-through (place a blank sheet behind pages if using markers).",
+      "Every illustration is printed single-sided to help prevent bleed-through.",
     benefit2Title: "Crayon & Pencil Friendly",
     benefit2Body:
       "Clean white pages made for crayons and colored pencils—ideal for little hands.",
