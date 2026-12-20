@@ -296,7 +296,7 @@ button, input, textarea { font: inherit; }
   display: grid;
   place-items: center;
   min-height: 410px;
-  padding: 1.5rem 4.25rem;
+  padding: 1.5rem 5.25rem;
   overflow: visible;
 }
 .hero-glow {
@@ -347,14 +347,14 @@ button, input, textarea { font: inherit; }
 .book-showcase {
   position: relative;
   z-index: 2;
-  width: min(100%, 275px);
+  width: min(100%, 260px);
   overflow: visible;
 }
 .hero-cutout {
   position: absolute;
   z-index: 3;
   pointer-events: none;
-  width: 132px;
+  width: 118px;
   height: auto;
   filter:
     drop-shadow(0 16px 22px rgba(4, 2, 24, 0.72))
@@ -362,16 +362,16 @@ button, input, textarea { font: inherit; }
   animation: cosmicFloat 5.5s ease-in-out infinite;
 }
 .cutout-zippy {
-  right: calc(100% - 14px);
-  bottom: 6px;
+  right: calc(100% + 14px);
+  bottom: 10px;
   --cutout-glow: rgba(120, 232, 136, 0.35);
   --float-rot: -5deg;
   transform: rotate(var(--float-rot));
   animation-delay: 0s;
 }
 .cutout-beep {
-  left: calc(100% - 14px);
-  bottom: 10px;
+  left: calc(100% + 22px);
+  bottom: 14px;
   --cutout-glow: rgba(92, 225, 246, 0.38);
   --float-rot: 5deg;
   transform: rotate(var(--float-rot));
@@ -737,16 +737,21 @@ button, input, textarea { font: inherit; }
   color: var(--text-dim);
 }
 .footer-admin-btn {
-  border: 1px solid rgba(167, 155, 255, 0.28);
-  background: rgba(255, 255, 255, 0.04);
-  color: var(--text-muted);
-  border-radius: 999px;
-  padding: 0.38rem 0.9rem;
-  font-size: 0.78rem;
-  font-weight: 700;
+  border: 0;
+  background: transparent;
+  padding: 0.2rem 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  opacity: 0.32;
   cursor: pointer;
+  transition: opacity 0.16s ease, color 0.16s ease;
 }
-.footer-admin-btn:hover { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+.footer-admin-btn:hover,
+.footer-admin-btn:focus-visible {
+  opacity: 0.85;
+  color: var(--text-muted);
+}
 
 /* MODALS (LIGHTBOX & PRINTABLE SAMPLE) */
 .modal-backdrop {
@@ -972,9 +977,11 @@ button, input, textarea { font: inherit; }
 .file-btn { display: inline-flex; align-items: center; }
 
 /* RESPONSIVE */
-@media (max-width: 1120px) {
-  .hero-visual { padding: 1.5rem 3.5rem; }
-  .hero-cutout { width: 108px; }
+@media (max-width: 1180px) {
+  .hero-visual { padding: 1.5rem 4.25rem; }
+  .hero-cutout { width: 96px; }
+  .cutout-zippy { right: calc(100% + 10px); }
+  .cutout-beep { left: calc(100% + 16px); }
 }
 
 @media (max-width: 960px) {
@@ -1003,7 +1010,7 @@ button, input, textarea { font: inherit; }
   .book-showcase { width: min(100%, 260px); }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .hero-visual { padding: 1.25rem; }
   .hero-cutout { display: none; }
 }

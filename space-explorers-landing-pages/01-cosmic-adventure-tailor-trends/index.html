@@ -64,7 +64,7 @@
             </li>
             <li>
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
-              <span data-cms="check3">Thick, crayon- &amp; pencil-friendly paper — screen-free travel gift</span>
+              <span data-cms="check3">Crayon- &amp; colored-pencil-friendly paper — great screen-free travel gift</span>
             </li>
           </ul>
 
@@ -284,7 +284,7 @@
               <div class="benefit-icon" aria-hidden="true">✦</div>
               <div>
                 <h3 data-cms="benefit1Title">Single-Sided Printing</h3>
-                <p data-cms="benefit1Body">Every illustration is printed single-sided to help prevent bleed-through.</p>
+                <p data-cms="benefit1Body">Every illustration is printed single-sided to help prevent bleed-through (place a blank sheet behind pages if using markers).</p>
               </div>
             </article>
 
@@ -292,7 +292,7 @@
               <div class="benefit-icon" aria-hidden="true">✎</div>
               <div>
                 <h3 data-cms="benefit2Title">Crayon &amp; Pencil Friendly</h3>
-                <p data-cms="benefit2Body">Thick, quality paper that handles crayons, colored pencils, and markers cleanly.</p>
+                <p data-cms="benefit2Body">Clean white pages made for crayons and colored pencils—ideal for little hands.</p>
               </div>
             </article>
 
@@ -333,14 +333,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>© Tailor Trends • Space Explorers: The Great Cosmic Adventure (Ages 4+)</p>
-      <button type="button" class="footer-admin-btn" id="open-admin-btn" aria-haspopup="dialog">
-        Admin Editor
+      <button type="button" class="footer-admin-btn" id="open-admin-btn" aria-haspopup="dialog" aria-label="Open Admin Editor">
+        Edit
       </button>
     </div>
   </footer>
 
   <!-- LIGHTBOX MODAL -->
-  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-describedby="lightbox-desc" hidden>
     <div class="modal-panel lightbox-panel">
       <button type="button" class="modal-close" data-close-modal="lightbox-modal" aria-label="Close gallery preview">×</button>
       <div class="lightbox-stage">
@@ -358,16 +358,17 @@
           Buy on Amazon <span aria-hidden="true">↗</span>
         </a>
       </div>
+      <p class="buy-note" data-buy-note aria-live="polite"></p>
     </div>
   </div>
 
   <!-- FREE PRINTABLE SAMPLE MODAL -->
-  <div class="modal-backdrop" id="sample-modal" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title" hidden>
+  <div class="modal-backdrop" id="sample-modal" role="dialog" aria-modal="true" aria-labelledby="sample-modal-title" aria-describedby="sample-modal-desc" hidden>
     <div class="modal-panel sample-panel">
       <button type="button" class="modal-close" data-close-modal="sample-modal" aria-label="Close sample modal">×</button>
       <span class="section-eyebrow eyebrow-left">TRY BEFORE YOU BUY</span>
       <h3 id="sample-modal-title">Free Printable Sample Page</h3>
-      <p class="sample-sub">Preview a real page from Space Explorers and print it at home for your little astronaut.</p>
+      <p class="sample-sub" id="sample-modal-desc">Preview a real page from Space Explorers and print it at home for your little astronaut.</p>
 
       <div class="sample-tabs" role="tablist" aria-label="Choose a printable sample">
         <button type="button" class="switch-pill is-active" role="tab" aria-selected="true" data-sample-index="0">Space Missions</button>

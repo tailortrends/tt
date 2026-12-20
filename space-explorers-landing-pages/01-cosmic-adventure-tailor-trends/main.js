@@ -11,7 +11,7 @@
       "Screen-free fun packed with 80+ coloring book pages, plus a few fun mazes and puzzles for ages 4+.",
     check1: "80+ coloring book pages with a few mazes & puzzles",
     check2: "Single-sided printing to help prevent bleed-through",
-    check3: "Thick, crayon- & pencil-friendly paper — screen-free travel gift",
+    check3: "Crayon- & colored-pencil-friendly paper — great screen-free travel gift",
     heroPrimaryCta: "Buy on Amazon",
     heroImage: "public/images/space-explorers/02_cover_upgraded.jpg",
 
@@ -56,10 +56,10 @@
       "80+ coloring book pages with a few fun mazes and puzzles tailored for ages 4+.",
     benefit1Title: "Single-Sided Printing",
     benefit1Body:
-      "Every illustration is printed single-sided to help prevent bleed-through.",
+      "Every illustration is printed single-sided to help prevent bleed-through (place a blank sheet behind pages if using markers).",
     benefit2Title: "Crayon & Pencil Friendly",
     benefit2Body:
-      "Thick, quality paper that handles crayons, colored pencils, and markers cleanly.",
+      "Clean white pages made for crayons and colored pencils—ideal for little hands.",
     benefit3Title: "Screen-Free Travel Gift",
     benefit3Body:
       "A jumbo take-along book that keeps kids happily engaged on road trips and quiet time.",
@@ -90,6 +90,55 @@
   let state = loadState();
   let currentLightboxIndex = 0;
   let currentSampleIndex = 0;
+  let isAdminMode = new URLSearchParams(window.location.search).get("admin") === "1";
+  let lastFocusedElement = null;
+  let activeDialog = null;
+
+  const backgroundRegions = [
+    document.querySelector("header.site-nav"),
+    document.getElementById("landing-page"),
+    document.querySelector("footer.site-footer"),
+  ].filter(Boolean);
+
+  function getFocusableElements(container) {
+    return Array.from(
+      container.querySelectorAll(
+        'a[href]:not([disabled]), button:not([disabled]), input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    ).filter((el) => !el.hidden && el.offsetParent !== null);
+  }
+
+  function openDialog(dialogEl, initialFocusEl) {
+    if (!dialogEl) return;
+    if (!activeDialog) {
+      lastFocusedElement = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    }
+    activeDialog = dialogEl;
+    dialogEl.hidden = false;
+    document.body.style.overflow = "hidden";
+    backgroundRegions.forEach((region) => {
+      region.inert = true;
+    });
+    const target = initialFocusEl || getFocusableElements(dialogEl)[0];
+    target?.focus();
+  }
+
+  function closeDialog(dialogEl) {
+    if (!dialogEl) return;
+    dialogEl.hidden = true;
+    const anyOpen = [lightboxModal, sampleModal, adminDrawer].some((el) => el && !el.hidden);
+    if (!anyOpen) {
+      activeDialog = null;
+      document.body.style.overflow = "";
+      backgroundRegions.forEach((region) => {
+        region.inert = false;
+      });
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
+      lastFocusedElement = null;
+    }
+  }
 
   function buildAmazonUrl(rawUrl) {
     const trimmed = String(rawUrl || "").trim();
@@ -143,10 +192,14 @@
         el.textContent = "";
         return;
       }
-      el.innerHTML =
-        'Preview mode — add your Amazon URL in <code>config.js</code> or the <button type="button" data-trigger-admin>Admin Editor</button>.';
-      const trigger = el.querySelector("[data-trigger-admin]");
-      trigger?.addEventListener("click", openAdmin);
+      if (isAdminMode) {
+        el.innerHTML =
+          'Preview mode — add your Amazon URL in <code>config.js</code> or the <button type="button" data-trigger-admin>Admin Editor</button>.';
+        const trigger = el.querySelector("[data-trigger-admin]");
+        trigger?.addEventListener("click", openAdmin);
+      } else {
+        el.textContent = "Amazon link coming soon.";
+      }
     });
   }
 
@@ -173,13 +226,16 @@
     // Amazon buy links
     const amazonHref = buildAmazonUrl(state.amazonUrl);
     document.querySelectorAll("[data-buy]").forEach((link) => {
-      link.setAttribute("target", "_blank");
       link.setAttribute("rel", "noopener noreferrer");
       if (amazonHref) {
         link.setAttribute("href", amazonHref);
+        link.setAttribute("target", "_blank");
+        link.removeAttribute("aria-disabled");
         link.dataset.ready = "true";
       } else {
         link.setAttribute("href", "#amazon-preview");
+        link.removeAttribute("target");
+        link.setAttribute("aria-disabled", "true");
         link.dataset.ready = "false";
       }
     });
@@ -257,10 +313,7 @@
   function openLightbox(index) {
     currentLightboxIndex = index;
     renderLightbox();
-    if (lightboxModal) {
-      lightboxModal.hidden = false;
-      document.getElementById("lightbox-next")?.focus();
-    }
+    openDialog(lightboxModal, document.getElementById("lightbox-next"));
   }
 
   document.querySelectorAll("[data-lightbox-index]").forEach((btn) => {
@@ -281,7 +334,7 @@
   const sampleModal = document.getElementById("sample-modal");
   document.getElementById("open-sample-btn")?.addEventListener("click", () => {
     updateSamplePreview();
-    if (sampleModal) sampleModal.hidden = false;
+    openDialog(sampleModal, sampleModal?.querySelector("[data-close-modal]"));
   });
   document.querySelectorAll("[data-sample-index]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -313,12 +366,12 @@
   document.querySelectorAll("[data-close-modal]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const target = document.getElementById(btn.dataset.closeModal);
-      if (target) target.hidden = true;
+      if (target) closeDialog(target);
     });
   });
   [lightboxModal, sampleModal].forEach((modal) => {
     modal?.addEventListener("click", (event) => {
-      if (event.target === modal) modal.hidden = true;
+      if (event.target === modal) closeDialog(modal);
     });
   });
 
@@ -341,15 +394,16 @@
   }
 
   function openAdmin() {
+    isAdminMode = true;
     populateAdminForm();
     setAdminStatus("");
     if (adminBackdrop) adminBackdrop.hidden = false;
-    if (adminDrawer) adminDrawer.hidden = false;
+    openDialog(adminDrawer, document.getElementById("close-admin-btn"));
   }
 
   function closeAdmin() {
     if (adminBackdrop) adminBackdrop.hidden = true;
-    if (adminDrawer) adminDrawer.hidden = true;
+    closeDialog(adminDrawer);
   }
 
   document.getElementById("open-admin-btn")?.addEventListener("click", openAdmin);
@@ -418,11 +472,27 @@
     setAdminStatus("Reset all fields to defaults.");
   });
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts & focus trap
   document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab" && activeDialog && !activeDialog.hidden) {
+      const focusable = getFocusableElements(activeDialog);
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey) {
+        if (document.activeElement === first || !activeDialog.contains(document.activeElement)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (document.activeElement === last || !activeDialog.contains(document.activeElement)) {
+        event.preventDefault();
+        first.focus();
+      }
+      return;
+    }
     if (event.key === "Escape") {
-      if (lightboxModal && !lightboxModal.hidden) lightboxModal.hidden = true;
-      if (sampleModal && !sampleModal.hidden) sampleModal.hidden = true;
+      if (lightboxModal && !lightboxModal.hidden) closeDialog(lightboxModal);
+      if (sampleModal && !sampleModal.hidden) closeDialog(sampleModal);
       if (adminDrawer && !adminDrawer.hidden) closeAdmin();
     }
     if (lightboxModal && !lightboxModal.hidden) {
@@ -440,7 +510,7 @@
   applyContent();
 
   // Auto-open Admin Editor when ?admin=1
-  if (new URLSearchParams(window.location.search).get("admin") === "1") {
+  if (isAdminMode) {
     openAdmin();
   }
 })();
