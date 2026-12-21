@@ -2,7 +2,7 @@
   const STORAGE_KEY = "space_explorers_cms_v1";
 
   const DEFAULT_CONTENT = {
-    amazonUrl: "",
+    amazonUrl: "https://www.amazon.com/dp/B0HWPW788N",
     navCta: "Buy on Amazon",
     heroBadge: "★ AGES 4+ • JUMBO COLORING & ACTIVITY BOOK ★",
     heroLine1: "Little Artists.",
